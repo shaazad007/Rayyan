@@ -1,0 +1,36 @@
+[
+  {
+    "id": "82f9b9c2d60f",
+    "domain": "loom.example",
+    "brand": "Loom",
+    "status": "candidate",
+    "products": {
+      "counts": {
+        "clothing": 2,
+        "fragrance": 1,
+        "cosmetics": 0,
+        "accessories": 0,
+        "other": 0
+      },
+      "observed": 3,
+      "clothing_pct": 66.7
+    },
+    "meets_clothing_majority": true,
+    "pakistan": {
+      "strong": [
+        "Pakistan address or shipping statement",
+        "Pakistan city listed"
+      ],
+      "weak": [
+        "PKR pricing"
+      ]
+    },
+    "confidence": "medium",
+    "source_urls": [
+      "https://loom.example/fashion-brand"
+    ],
+    "pages_observed": 1,
+    "sample_coverage_pct": 100.0,
+    "created_at": "2026-12-08T22:25:03.739126+00:00"
+  }
+]

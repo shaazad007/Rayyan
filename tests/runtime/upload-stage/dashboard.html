@@ -1,0 +1,469 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rayyan | Development tracker</title><style>*{box-sizing:border-box}body{margin:0;background:#080808;color:#eee;font:15px system-ui}main{max-width:940px;margin:auto;padding:24px}h1{font-size:34px;margin:8px 0}p,small{color:#aaa}button,select,textarea{font:inherit;color:#eee;background:#202020;border:1px solid #444;border-radius:9px;padding:10px}button{cursor:pointer}button:hover{border-color:#aaa}details,.panel{background:#141414;border:1px solid #333;border-radius:14px;padding:16px;margin:12px 0}summary{cursor:pointer;font-weight:650}progress{width:100%;height:10px;accent-color:#56d6a5;margin:10px 0}.task{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;margin:6px 0}.done{color:#56d6a5}.implementation{color:#ffcb66}.pending{color:#aaa}dialog{background:#171717;color:#eee;border:1px solid #555;border-radius:16px;width:min(94%,650px);max-height:90vh;overflow:auto}textarea,select{display:block;width:100%;margin:5px 0 14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c0c0c;padding:12px;border-radius:8px}.actions{display:flex;gap:8px;flex-wrap:wrap}#stats{font-size:20px}#message{color:#ffcb66}</style></head><body><main><small>RAYYAN / PROJECT CONTROL</small><h1>Development tracker</h1><p>Standalone HTML · Codex + Admin · Refresh to see saved agent changes</p><div class="panel"><div id="stats"></div><progress id="total" max="100"></progress><div class="actions"><button id="save">Save to project file</button><button id="download">Download updated HTML</button><button id="refresh">Refresh</button></div><p id="message" role="status">No server required. Save admin changes before refreshing.</p></div><div id="phases"></div></main><dialog id="modal"><h2 id="tid"></h2><p id="desc"></p><p id="deps"></p><label>Status<select id="status"><option value="pending">Pending</option><option value="implementation">Implementation</option><option value="done">Done</option></select></label><label>Blocker / configuration<textarea id="blocker"></textarea></label><label>Test evidence<textarea id="evidence"></textarea></label><label>Admin notes<textarea id="notes"></textarea></label><pre id="cmd"></pre><div class="actions"><button id="apply">Apply edits</button><button id="copy">Copy start command</button><button id="close">Close</button></div></dialog><script id="task-data" type="application/json">{
+  "phases": [
+    {
+      "id": 1,
+      "name": "Foundation"
+    },
+    {
+      "id": 2,
+      "name": "Discovery engine"
+    },
+    {
+      "id": 3,
+      "name": "Technology intelligence"
+    },
+    {
+      "id": 4,
+      "name": "Mobile UI and review"
+    },
+    {
+      "id": 5,
+      "name": "Automation and delivery"
+    },
+    {
+      "id": 6,
+      "name": "External configuration and live verification"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "RAY-01",
+      "phase": 1,
+      "title": "Architecture and repository",
+      "dependencies": [],
+      "description": "Define modules, data contracts, threat model and free-tier budget.",
+      "status": "done",
+      "external": false,
+      "evidence": "Architecture, data contracts, security limits and free-tier constraints documented in PROJECT.md/README.md; `python -m unittest discover -s tests -v` — 9 passed.\nChanged paths: PROJECT.md, README.md, CHANGELOG.md",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-02",
+      "phase": 1,
+      "title": "Prototype fidelity",
+      "dependencies": [
+        "RAY-01"
+      ],
+      "description": "Inspect reference HTML; preserve layout, colors, typography, spacing and four bottom tabs; capture baseline screenshots.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "Implementation present; completion awaits listed dependency or verification.\nChanged paths: app/index.html, reference/Rayyan.html",
+      "blocker": "Browser-use URL policy rejected the existing `file://` dashboard page and explicitly prohibits alternate-surface workarounds. Chrome screenshot/baseline comparison remains unverified."
+    },
+    {
+      "id": "RAY-03",
+      "phase": 1,
+      "title": "Configuration loader",
+      "dependencies": [
+        "RAY-01"
+      ],
+      "description": "Validate central config and environment secrets; redact values; expose readiness flags only.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m rayyan check-config` — valid; reports non-secret repository/owner/branch/visibility/Pages settings and provider readiness only. `python -m unittest discover -s tests -v` — 10 passed.\nChanged paths: config/settings.json, rayyan/core.py, rayyan/__main__.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-04",
+      "phase": 1,
+      "title": "Task tracker",
+      "dependencies": [
+        "RAY-01"
+      ],
+      "description": "Maintain embedded task JSON in dashboard.html only; validate IDs, dependency graph, and status enum.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "`python -m rayyan validate-dashboard` — valid 32 IDs/6 phases; tracker validator rejects unknown/cyclic dependencies, invalid statuses and done tasks with incomplete dependencies. Dashboard admin save/dependency rendering UI check remains blocked by file:// browser policy.\nChanged paths: dashboard.html, rayyan/core.py, tests/test_core.py",
+      "blocker": "Browser-use URL policy disallows observing `file://` pages; dashboard admin-save and dependency-rendering UI checks remain unverified. Python tracker schema validation passes."
+    },
+    {
+      "id": "RAY-05",
+      "phase": 2,
+      "title": "Source adapters",
+      "dependencies": [
+        "RAY-01",
+        "RAY-03"
+      ],
+      "description": "Implement public directories, permitted search providers and seed URLs; pagination and persistent source cursors.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed, including configured public directory, seed, RSS parser and GitHub releases fixture adapter.\nChanged paths: rayyan/core.py, rayyan/fixtures.py, config/settings.json, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-06",
+      "phase": 2,
+      "title": "Domain normalization",
+      "dependencies": [
+        "RAY-01"
+      ],
+      "description": "Normalize IDNA, www, paths, ports and redirects; handle shared hosting and aliases; reject unsafe URLs.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed, including URL normalization and unsafe-scheme/private-IP rejection.\nChanged paths: rayyan/core.py, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-07",
+      "phase": 2,
+      "title": "Visited registry",
+      "dependencies": [
+        "RAY-06"
+      ],
+      "description": "Use sorted unique domains.txt; atomic writes, exact membership, pending-domain guard and concurrent-run safety.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; sorted atomic registry and serialized state lock implemented.\nChanged paths: rayyan/core.py, data/visited_domains.txt, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-08",
+      "phase": 2,
+      "title": "Crawler",
+      "dependencies": [
+        "RAY-05",
+        "RAY-06",
+        "RAY-07"
+      ],
+      "description": "Fetch permitted homepage, sitemap, category and product pages; bounded requests, robots rules, timeouts and SSRF protections.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; crawler fixture verifies sitemap-aware bounds, robots policy, retry and safe target handling.\nChanged paths: rayyan/core.py, tests/fixtures/store.html, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-09",
+      "phase": 2,
+      "title": "Product classification",
+      "dependencies": [
+        "RAY-08"
+      ],
+      "description": "Deduplicate products; classify clothing, fragrances, cosmetics and other; calculate observed proportions and sample coverage.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; distinct observed products are classified and clothing proportion/majority flag calculated.\nChanged paths: rayyan/core.py, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-10",
+      "phase": 2,
+      "title": "Pakistan verification",
+      "dependencies": [
+        "RAY-08"
+      ],
+      "description": "Extract evidence from official contact/about pages, PKR, Pakistan addresses and shipping; distinguish strong and weak evidence.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; strong/weak Pakistan signals covered.\nChanged paths: rayyan/core.py, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-11",
+      "phase": 2,
+      "title": "Review queue",
+      "dependencies": [
+        "RAY-09",
+        "RAY-10"
+      ],
+      "description": "Store temporary evidence reports, source URLs, counts, confidence, timestamps; never mark failed crawls visited.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; fixture evidence reports stored in pending queue.\nChanged paths: rayyan/core.py, data/pending.json, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-12",
+      "phase": 2,
+      "title": "Discovery orchestration",
+      "dependencies": [
+        "RAY-07",
+        "RAY-11"
+      ],
+      "description": "Skip known and pending domains before crawling; retry transient failures with bounded backoff; record run metrics.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; duplicate skip, failed crawl retry, recheck queue refresh and pending state covered.\nChanged paths: rayyan/core.py, data/operational_state.json, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-13",
+      "phase": 3,
+      "title": "Feed adapters",
+      "dependencies": [
+        "RAY-01",
+        "RAY-03"
+      ],
+      "description": "Collect official RSS, release feeds and GitHub releases; respect rate limits and source terms.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; RSS/Atom parser and GitHub releases adapter exercised with fixtures.\nChanged paths: rayyan/core.py, config/settings.json, data/tech_updates.json, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-14",
+      "phase": 3,
+      "title": "News deduplication",
+      "dependencies": [
+        "RAY-13"
+      ],
+      "description": "Canonical URLs and event/version fingerprints; retain multiple sources; uncertain matches remain separate.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; canonical link/version fingerprints deduplicate exact events and retain multiple citations.\nChanged paths: rayyan/core.py, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-15",
+      "phase": 3,
+      "title": "Urdu analysis",
+      "dependencies": [
+        "RAY-14"
+      ],
+      "description": "Generate Urdu explanations, usage, relevance, costs and limitations with citations; distinguish facts from estimates; fallback when AI unavailable.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; deterministic Urdu fallback labels unavailable full analysis and preserves source.\nChanged paths: rayyan/core.py, app/index.html, tests/test_core.py",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-16",
+      "phase": 3,
+      "title": "Update retention",
+      "dependencies": [
+        "RAY-15"
+      ],
+      "description": "Publish bounded recent update feed; persist compact event fingerprints and source cursors; prune old entries.",
+      "status": "done",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 9 passed; bounded feed and compact fingerprints with configurable retention implemented.\nChanged paths: rayyan/core.py, data/operational_state.json, data/tech_updates.json",
+      "blocker": ""
+    },
+    {
+      "id": "RAY-17",
+      "phase": 4,
+      "title": "Home and navigation",
+      "dependencies": [
+        "RAY-02"
+      ],
+      "description": "Implement responsive reference UI and four tabs; PWA manifest, accessible controls and offline shell.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "Home/navigation now renders synchronously before network data loads. `python -u -m unittest discover -s tests -v` — 14 passed; app JavaScript passes `node --check`. Chrome visual verification remains blocked by the file:// browser policy (RAY-02).\nChanged paths: app/index.html, tests/test_core.py",
+      "blocker": "Dependency RAY-02 is not done because the browser-use policy blocked the required file:// visual check. App shell and four-tab UI are implemented."
+    },
+    {
+      "id": "RAY-18",
+      "phase": 4,
+      "title": "Discover and details",
+      "dependencies": [
+        "RAY-11",
+        "RAY-17"
+      ],
+      "description": "Display real pending reports, search, category filters, source links, evidence and observed clothing percentage.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "Home now shows honest zero/empty state and a clear local-file data-unavailable explanation; no fake reports added. `python -u -m unittest discover -s tests -v` — 14 passed. Live report data still needs published GitHub Pages files.\nChanged paths: app/index.html, tests/test_core.py",
+      "blocker": "Dependency RAY-17 is not done; visual/browser verification is blocked by RAY-02. Report rendering/search/filter code is implemented."
+    },
+    {
+      "id": "RAY-19",
+      "phase": 4,
+      "title": "Updates screen",
+      "dependencies": [
+        "RAY-16",
+        "RAY-17"
+      ],
+      "description": "Render Urdu RTL summaries, original sources, dates and freshness; clearly label unavailable analysis.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "Implementation present; completion awaits listed dependency or verification.\nChanged paths: app/index.html, data/tech_updates.json",
+      "blocker": "Dependency RAY-17 is not done; file:// visual verification is blocked by RAY-02. Urdu updates rendering is implemented."
+    },
+    {
+      "id": "RAY-20",
+      "phase": 4,
+      "title": "Review interaction",
+      "dependencies": [
+        "RAY-18"
+      ],
+      "description": "Approve, reject, edit, merge and recheck with confirmation and validation; never fake successful writes.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 13 passed, including Review screen options and explicit no-report/data-unavailable states. Live report decisions require a real pending record.\nChanged paths: app/index.html, tests/test_core.py",
+      "blocker": "Dependency RAY-18 is not done; in-app action flow remains unverified in a browser. GitHub issue review request UI is implemented."
+    },
+    {
+      "id": "RAY-21",
+      "phase": 4,
+      "title": "Secure review transport",
+      "dependencies": [
+        "RAY-03",
+        "RAY-20"
+      ],
+      "description": "Implement owner-only GitHub issue-form review transport with login; validate actor, report ID and action in workflow; no browser tokens.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "`python -m unittest discover -s tests -v` — 13 passed, including both GitHub issue-form and app query-prefill parsing. Issue requests use `review:` titles; review workflow YAML parses.\nChanged paths: app/index.html, rayyan/core.py, tests/test_core.py, .github/workflows/review.yml, .github/ISSUE_TEMPLATE/rayyan-review.yml",
+      "blocker": "Dependency RAY-20 is not done; issue workflow has not been exercised against a configured repository. Owner login and repository setup are external."
+    },
+    {
+      "id": "RAY-22",
+      "phase": 4,
+      "title": "Review persistence",
+      "dependencies": [
+        "RAY-07",
+        "RAY-11",
+        "RAY-21"
+      ],
+      "description": "On accepted decision add normalized domain to registry and remove temporary report; merge aliases; recheck remains pending; idempotent processing.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "Implementation present; completion awaits listed dependency or verification.\nChanged paths: rayyan/core.py, data/visited_domains.txt, data/pending.json, .github/workflows/review.yml",
+      "blocker": "Dependency RAY-21 is not done; fixture approve persistence is verified, but live GitHub workflow processing requires RAY-29."
+    },
+    {
+      "id": "RAY-23",
+      "phase": 4,
+      "title": "PWA refresh",
+      "dependencies": [
+        "RAY-17",
+        "RAY-18",
+        "RAY-19",
+        "RAY-22"
+      ],
+      "description": "Network-first data, stale indicator, safe service worker caching; refresh after review processing.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "Implementation present; completion awaits listed dependency or verification.\nChanged paths: app/sw.js, app/index.html",
+      "blocker": "Dependencies RAY-17, RAY-18, RAY-19 and RAY-22 are not done; offline shell and network-first data wiring are implemented but browser verification is blocked by RAY-02."
+    },
+    {
+      "id": "RAY-24",
+      "phase": 5,
+      "title": "Scheduled workflows",
+      "dependencies": [
+        "RAY-12",
+        "RAY-16",
+        "RAY-22"
+      ],
+      "description": "GitHub Actions every six hours, manual dispatch, serialized writes, bounded runtime and permissions; publish only sanitized data.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "All scheduled/manual workflows use narrowly scoped GITHUB_TOKEN permissions; collection runs tests before discovery/feed writes. `python -u -m unittest discover -s tests -v` — 12 passed; workflow YAML parses; every action ref is a full commit SHA. Live Actions run waits for remote initialization.\nChanged paths: .github/workflows/discovery.yml, .github/workflows/review.yml, .github/dependabot.yml, tests/test_core.py",
+      "blocker": "Dependency RAY-22 is not done. Workflow files are implemented; GitHub Actions execution requires RAY-29 configuration."
+    },
+    {
+      "id": "RAY-25",
+      "phase": 5,
+      "title": "Pages deployment",
+      "dependencies": [
+        "RAY-23",
+        "RAY-24"
+      ],
+      "description": "Build and deploy static app using Pages workflow; no secrets or private logs in public artifacts.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "`python -m rayyan build-pages --output tests/runtime/pages-site` — passed; 7 allowlisted files, repository injected, tracker/config/.env excluded. Pages workflow YAML parses.\nChanged paths: rayyan/core.py, rayyan/__main__.py, .github/workflows/pages.yml, tests/test_core.py",
+      "blocker": "Dependencies RAY-23 and RAY-24 are not done. Pages workflow is prepared; repository Pages/Actions setup is owner-controlled (RAY-29)."
+    },
+    {
+      "id": "RAY-26",
+      "phase": 5,
+      "title": "Local execution",
+      "dependencies": [
+        "RAY-12",
+        "RAY-16",
+        "RAY-23"
+      ],
+      "description": "Provide documented one-command local demo and fixture mode without credentials.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "Implementation present; completion awaits listed dependency or verification.\nChanged paths: rayyan/__main__.py, rayyan/fixtures.py, README.md",
+      "blocker": "Dependency RAY-23 is not done due browser verification blocker RAY-02. `python -m rayyan demo` succeeds in fixture mode."
+    },
+    {
+      "id": "RAY-27",
+      "phase": 5,
+      "title": "Security and tests",
+      "dependencies": [
+        "RAY-24",
+        "RAY-25",
+        "RAY-26"
+      ],
+      "description": "Unit, integration, browser, failure, retry, duplicate and secret-leak tests; dependency pinning and audit.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "`python -u -m unittest discover -s tests -v` — 14 passed, including initial app render before fetch, full-SHA pin validation, dependency gate and Pages artifact exclusion. `node --check tests/runtime/app.js` passed. Browser/Actions live verification remains pending.\nChanged paths: tests/test_core.py, rayyan/core.py, .github/workflows/*.yml, .github/dependabot.yml, app/index.html",
+      "blocker": "Dependencies RAY-24, RAY-25 and RAY-26 are not done. Nine Python fixture tests pass; browser, workflow, full failure/security and secret-leak audits remain."
+    },
+    {
+      "id": "RAY-28",
+      "phase": 5,
+      "title": "Documentation and acceptance",
+      "dependencies": [
+        "RAY-27"
+      ],
+      "description": "README, setup, troubleshooting, rollback, architecture, screenshots and end-to-end acceptance evidence.",
+      "status": "implementation",
+      "external": false,
+      "evidence": "README and CONFIGURATION now include the supplied central repo settings, disabled optional-provider mode, Pages bundle command, and exact empty-remote limitation.\nChanged paths: README.md, CONFIGURATION.md, CHANGELOG.md",
+      "blocker": "Dependency RAY-27 is not done. Setup, rollback, troubleshooting and architecture documentation exist; browser screenshots/end-to-end acceptance evidence remain blocked by RAY-02."
+    },
+    {
+      "id": "RAY-29",
+      "phase": 6,
+      "title": "GitHub repository setup",
+      "dependencies": [
+        "RAY-25",
+        "RAY-28"
+      ],
+      "description": "Owner creates repository, enables Actions and Pages, sets permissions and owner identity.",
+      "status": "implementation",
+      "external": true,
+      "evidence": "Owner approved initializing and deploying to shaazad007/Rayyan. Local configuration and tests are ready; initializing empty main branch now.",
+      "blocker": "Owner supplied repo/owner/main/public/Actions/Pages settings and they are stored centrally. GitHub API reports shaazad007/Rayyan has no commits/files, so no default-branch tree exists to verify or run. Initializing it requires a push; no explicit push/deploy authorization was given. Exact next step: authorize initial push or upload the project to main manually, then confirm Actions workflow write permissions."
+    },
+    {
+      "id": "RAY-30",
+      "phase": 6,
+      "title": "Optional provider credentials",
+      "dependencies": [
+        "RAY-03",
+        "RAY-28"
+      ],
+      "description": "Owner supplies optional search/AI provider credentials if selected; otherwise record explicit disabled mode.",
+      "status": "implementation",
+      "external": true,
+      "evidence": "Provider-disabled mode is configured centrally; check-config is valid and 12 tests pass. Completion waits for dependency RAY-28.\nChanged paths: config/settings.json, rayyan/core.py, rayyan/__main__.py, CONFIGURATION.md, README.md",
+      "blocker": "Dependency RAY-28 is not done; it depends on RAY-27, whose workflow/browser acceptance is incomplete. API providers remain explicitly disabled."
+    },
+    {
+      "id": "RAY-31",
+      "phase": 6,
+      "title": "Live smoke test",
+      "dependencies": [
+        "RAY-29",
+        "RAY-30"
+      ],
+      "description": "Run actual discovery, tech feed, owner review and deployment; verify next run skips approved/rejected domains.",
+      "status": "pending",
+      "external": false,
+      "evidence": "Changed paths: .github/workflows/*.yml, rayyan/core.py",
+      "blocker": "Blocked by dependency RAY-29: remote repository is empty and no live Actions/Pages run can be verified. Live review and deployment also require the owner to authorize publication."
+    },
+    {
+      "id": "RAY-32",
+      "phase": 6,
+      "title": "Final handover",
+      "dependencies": [
+        "RAY-31"
+      ],
+      "description": "Confirm live URL, evidence, remaining limitations and final task status.",
+      "status": "pending",
+      "external": false,
+      "evidence": "Changed paths: dashboard.html, README.md",
+      "blocker": "Blocked by dependency RAY-31; no live smoke-test or Pages deployment evidence exists."
+    }
+  ]
+}</script><script>
+const $=id=>document.getElementById(id), original=JSON.parse($('task-data').textContent), data=JSON.parse(JSON.stringify(original));let dirty=false,current=null,baseline=JSON.stringify(original);const msg=s=>$('message').textContent=s;function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}function render(){let ts=data.tasks,d=ts.filter(t=>t.status==='done').length;$('stats').textContent=`${Math.round(d/ts.length*100)}% · ${d}/${ts.length} Done · ${ts.filter(t=>t.status==='implementation').length} Implementation · ${ts.filter(t=>t.status==='pending').length} Pending`;$('total').value=d/ts.length*100;let open=new Set([...document.querySelectorAll('details[open]')].map(e=>e.dataset.id));$('phases').replaceChildren();for(const p of data.phases){let a=ts.filter(t=>t.phase===p.id),n=a.filter(t=>t.status==='done').length,b=el('details');b.dataset.id=p.id;b.open=open.has(String(p.id));b.append(el('summary',`Phase ${p.id} — ${p.name} · ${n}/${a.length}`));let bar=el('progress');bar.max=a.length;bar.value=n;b.append(bar);for(const t of a){let k=el('button');k.className='task';let left=el('span',t.id+' · '+t.title);let sub=el('small',t.dependencies.length?'Dependencies: '+t.dependencies.join(', '):'Independent');left.append(el('br'),sub);let st=el('span',t.status);st.className=t.status;k.append(left,st);k.onclick=()=>show(t);b.append(k)}$('phases').append(b)}}function show(t){current=t;$('tid').textContent=t.id+' — '+t.title;$('desc').textContent=t.description;$('deps').textContent=(t.external?'External configuration · ':'')+(t.dependencies.map(id=>id+' ('+data.tasks.find(x=>x.id===id)?.status+')').join(', ')||'Independent');for(const k of ['status','blocker','evidence','notes'])$(k).value=t[k]||'';$('cmd').textContent=`Start ${t.id} now. Read AGENTS.md and PROJECT.md. Check dependencies, implement and test, then update embedded task data in dashboard.html. If blocked record reason and continue independent tasks.`;$('modal').showModal()}$('apply').onclick=()=>{if($('status').value==='done'&&(! $('evidence').value.trim()||current.dependencies.some(id=>data.tasks.find(t=>t.id===id)?.status!=='done'))){alert('Done requires test evidence and completed dependencies.');return}for(const k of ['status','blocker','evidence','notes'])current[k]=$(k).value;dirty=true;$('modal').close();render();msg('Unsaved admin edits. Save to project file.')};$('close').onclick=()=>$('modal').close();$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('copy').textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents($('cmd'));getSelection().removeAllRanges();getSelection().addRange(r)}};function serialized(){const clone=document.documentElement.cloneNode(true);clone.querySelector('#task-data').textContent=JSON.stringify(data,null,2).replace(/</g,'\\u003c');clone.querySelector('#phases').replaceChildren();clone.querySelector('#stats').textContent='';clone.querySelector('#modal').removeAttribute('open');clone.querySelector('#message').textContent='Saved dashboard. Refresh to see agent changes.';return '<!doctype html>\n'+clone.outerHTML}function readEmbedded(text){return JSON.parse(new DOMParser().parseFromString(text,'text/html').querySelector('#task-data').textContent)}$('save').onclick=async()=>{try{if(!window.showOpenFilePicker)throw Error('File access unavailable; use download fallback.');const [h]=await showOpenFilePicker({multiple:false,types:[{description:'HTML dashboard',accept:{'text/html':['.html']}}]});if(h.name!=='dashboard.html')throw Error('Select project dashboard.html.');let disk=await (await h.getFile()).text();if(JSON.stringify(readEmbedded(disk))!==baseline)throw Error('File changed on disk. Coordinate with Codex and refresh before editing again.');let w=await h.createWritable();await w.write(serialized());await w.close();baseline=JSON.stringify(data);dirty=false;msg('Saved to selected project dashboard.html.')}catch(e){msg(e.message)}};$('download').onclick=()=>{let u=URL.createObjectURL(new Blob([serialized()],{type:'text/html'})),a=el('a');a.href=u;a.download='dashboard.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg('Downloaded copy. Replace project file only after checking for agent changes.')} ;$('refresh').onclick=()=>{if(!dirty||confirm('Discard unsaved admin edits?'))location.reload()};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});render();</script></body></html>
