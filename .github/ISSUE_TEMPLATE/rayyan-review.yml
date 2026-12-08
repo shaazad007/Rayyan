@@ -1,0 +1,20 @@
+name: Rayyan owner review
+description: Submit a brand discovery decision for owner processing
+title: "review: "
+body:
+  - type: input
+    id: report_id
+    attributes: {label: Report ID, description: 12 character ID from Rayyan}
+    validations: {required: true}
+  - type: dropdown
+    id: action
+    attributes: {label: Action, options: [approve, reject, edit, merge, recheck]}
+    validations: {required: true}
+  - type: input
+    id: domain
+    attributes: {label: Current report domain}
+    validations: {required: true}
+  - type: input
+    id: extra
+    attributes: {label: Optional brand/note/alias, description: Keep content factual and minimal}
+    validations: {required: false}
