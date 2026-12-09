@@ -127,11 +127,23 @@ class CoreTests(unittest.TestCase):
   refs=[m.group(1) for p in workflow_dir.glob('*.yml') for m in re.finditer(r'^\s*uses:\s*([^\s#]+)',p.read_text(encoding='utf-8-sig'),re.M)]
   self.assertTrue(refs)
   self.assertTrue(all(re.fullmatch(r'[^@]+@[0-9a-f]{40}',ref) for ref in refs),refs)
+ def test_pwa_refreshes_data_when_owner_returns_to_app(self):
+  import re
+  app=(Path(__file__).parents[1]/"app"/"index.html").read_text(encoding="utf-8-sig")
+  script=re.search(r"<script>(.*?)</script>",app,re.S).group(1)
+  self.assertIn('document.addEventListener("visibilitychange"',script)
+  self.assertIn('document.visibilityState==="visible"',script)
+  sw=(Path(__file__).parents[1]/"app"/"sw.js").read_text(encoding="utf-8-sig")
+  self.assertIn("fetch(e.request)",sw)
+  self.assertIn('u.pathname.includes("/data/")',sw)
+  self.assertIn("caches.match(e.request)",sw)
+
  def test_app_renders_before_waiting_for_published_data(self):
   import re
   app=(Path(__file__).parents[1]/'app'/'index.html').read_text(encoding='utf-8-sig')
   script=re.search(r'<script>(.*?)</script>',app,re.S).group(1)
-  self.assertIn('}render();loadData();if("serviceWorker"',script)
+  self.assertIn('}render();loadData();document.addEventListener("visibilitychange"',script)
+  self.assertIn('navigator.serviceWorker.register("./sw.js")',script)
   self.assertIn('Local file preview cannot read published data files',script)
   self.assertIn('No reports published yet',script)
   self.assertIn('Run discovery in GitHub Actions',script)
@@ -226,7 +238,7 @@ class CoreTests(unittest.TestCase):
   invalid=json.loads(json.dumps(obj));next(t for t in invalid['tasks'] if t['id']=='RAY-01')['evidence']='';cases.append(invalid)
   invalid=json.loads(json.dumps(obj));next(t for t in invalid['tasks'] if t['id']=='RAY-02')['dependencies']=['NOT-A-TASK'];cases.append(invalid)
   invalid=json.loads(json.dumps(obj));next(t for t in invalid['tasks'] if t['id']=='RAY-01')['dependencies']=['RAY-02'];cases.append(invalid)
-  invalid=json.loads(json.dumps(obj));next(t for t in invalid['tasks'] if t['id']=='RAY-18')['status']='done';cases.append(invalid)
+  invalid=json.loads(json.dumps(obj));next(t for t in invalid['tasks'] if t['id']=='RAY-30')['status']='done';cases.append(invalid)
   invalid=json.loads(json.dumps(obj));next(t for t in invalid['tasks'] if t['id']=='RAY-31')['phase']=7;cases.append(invalid)
   for invalid in cases:
    with self.assertRaises(ValueError):validate_tracker(invalid)

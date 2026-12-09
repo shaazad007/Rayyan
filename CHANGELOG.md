@@ -1,4 +1,8 @@
+- 2026-12-09: Refreshed deployment/config docs with live workflow evidence; audited 35 tracked files (zero secret-pattern findings) and removed generated Pages/test/runtime caches from the Git index.
+- 2026-12-09: Live mobile navigation and feed screens verified at published Pages URL. Discovery Actions run 48300974949 and follow-up Pages deployment 48301067683 passed; 11 source results yielded no verified brand leads, so live manual-review acceptance remains pending. Tracker updated with 22 done, 7 implementation, 3 pending.
 # Changelog
+
+- 2026-12-09: Rayyan refreshes all published data when the app becomes visible again, so owner review results appear after returning from GitHub. Added regression coverage for resume refresh and safe offline shell behavior.
 
 - 2026-12-09: Stored owner-supplied repository settings centrally, kept optional providers disabled, added a testable Pages artifact builder with a strict public-file allowlist, and documented the empty remote repository blocker.
 - 2026-12-09: Replaced the prototype demo with a reference-styled static PWA, fixture-friendly Python discovery and feed engine, owner-gated GitHub review processing, bounded Actions workflows, and setup documentation. No live repository credentials or external services were used.
