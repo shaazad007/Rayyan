@@ -6,3 +6,29 @@
 - 2026-12-09: Fixed the local app shell to render before loading published data, clarified empty/unavailable data states without demo records, and injected configured Pages URL into the built app.
 
 - 2026-12-09: Made approve, reject, and recheck visibly present but correctly disabled in the empty Review queue; they activate only for actual pending reports.
+
+- 2026-12-09: Verified owner upload, successful GitHub Pages build/deploy run 48179961842, and live Review queue rendering at the configured public URL. Live discovery/review smoke checks await source configuration and a real candidate.
+
+- 2026-12-09: Verified the uploaded .gitignore and placeholder-only .env.example on main; confirmed the example has no credentials and the ignore rules exclude local secrets.
+
+- 2026-12-09: Removed an extra Home status card so the live-data Home layout follows the prototype’s grid-to-Next steps spacing; empty-data messages remain in the notice and Review states.
+
+- 2026-12-09: Strengthened the standalone tracker with exact ID/phase/dependency/status validation, transition gates, blocker/evidence requirements, escaped serialization, and full-file optimistic locking before admin save.
+
+- 2026-12-09: Reopened the incomplete autonomous discovery adapter and added keyless multilingual MediaWiki search, rotating/paginated query cursors, verified candidate evidence flow, run metrics, and an owner-authenticated GitHub Actions launch link. Updated setup guides and expanded regression coverage to 20 passing tests; no live discovery was claimed.
+
+- 2026-12-09: Enabled zero-credential official RSS and public GitHub release inputs, source-derived topic/availability labels, feed/release cursors and retention fixtures; bounded crawls to a central timeout, page/domain cap and run deadline.
+
+- 2026-12-09: Final autonomous discovery/feed/crawl/UI fixture suite: 22 tests passed; configured limits and Pages artifact syntax verified.
+
+- 2026-12-09: Reports now prefer official site brand metadata/title and record marketplace indicators; marketplace leads stay uncertain. Expanded regression suite to 24 passing tests.
+
+- 2026-12-09: Complete discovery and tech-source fixture regression run passed (24 tests); tracker evidence refreshed for all affected tasks.
+
+- 2026-12-09: Completed the PWA installability assets: generated matching SVG/192px/512px/maskable icons, declared manifest identity and Apple touch icon, and added icons to offline shell caching and Pages allowlist. Current suite remains 24 passing tests.
+
+## 2026-12-09
+- Clarified empty Discover/Updates screens: explain when no live records have been published, provide the owner-run discovery action, and never substitute mock records.
+
+## 2026-12-09
+- Corrected README provider status: keyless MediaWiki discovery is enabled by default; optional generative AI remains disabled.

@@ -19,7 +19,7 @@ Canonical status: `embedded task data in dashboard.html`. Do not edit this stati
 ## Phase 2: Discovery engine
 
 - **RAY-05 — Source adapters** | Dependencies: RAY-01, RAY-03 | Implementation
-  - Implement public directories, permitted search providers and seed URLs; pagination and persistent source cursors.
+  - Implement autonomous generic English/Urdu/Roman Urdu search queries plus permitted public directories and optional seeds; rotate queries, paginate results and persist source cursors without brand lists or user-entered URLs.
 
 - **RAY-06 — Domain normalization** | Dependencies: RAY-01 | Implementation
   - Normalize IDNA, www, paths, ports and redirects; handle shared hosting and aliases; reject unsafe URLs.
@@ -28,19 +28,19 @@ Canonical status: `embedded task data in dashboard.html`. Do not edit this stati
   - Use sorted unique domains.txt; atomic writes, exact membership, pending-domain guard and concurrent-run safety.
 
 - **RAY-08 — Crawler** | Dependencies: RAY-05, RAY-06, RAY-07 | Implementation
-  - Fetch permitted homepage, sitemap, category and product pages; bounded requests, robots rules, timeouts and SSRF protections.
+  - Fetch permitted homepage, sitemap, category and product pages; bounded requests, a central run deadline, per-request timeouts, robots rules and SSRF protections.
 
 - **RAY-09 — Product classification** | Dependencies: RAY-08 | Implementation
-  - Deduplicate products; classify clothing, fragrances, cosmetics and other; calculate observed proportions and sample coverage.
+  - Deduplicate products; classify clothing, fragrances, cosmetics and other; calculate observed proportions and sample coverage; flag marketplace evidence separately from individual brands.
 
 - **RAY-10 — Pakistan verification** | Dependencies: RAY-08 | Implementation
   - Extract evidence from official contact/about pages, PKR, Pakistan addresses and shipping; distinguish strong and weak evidence.
 
 - **RAY-11 — Review queue** | Dependencies: RAY-09, RAY-10 | Implementation
-  - Store temporary evidence reports, source URLs, counts, confidence, timestamps; never mark failed crawls visited.
+  - Store temporary reports with extracted brand identity, marketplace signals, source URLs, counts, confidence and timestamps; failed crawls remain retryable.
 
 - **RAY-12 — Discovery orchestration** | Dependencies: RAY-07, RAY-11 | Implementation
-  - Skip known and pending domains before crawling; retry transient failures with bounded backoff; record run metrics.
+  - Skip known and pending domains before crawling; retry transient failures with bounded backoff, enforce the central run budget without partial reports, and record source/crawl metrics.
 
 ## Phase 3: Technology intelligence
 

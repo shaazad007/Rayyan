@@ -6,13 +6,105 @@
   "pages_url": "https://shaazad007.github.io/Rayyan/",
   "schedule_hours": 6,
   "clothing_majority": 0.5,
-  "search_provider": "disabled",
+  "search_provider": "mediawiki",
   "ai_provider": "disabled",
   "seed_urls": [],
   "directory_urls": [],
-  "rss_urls": [],
-  "github_releases": [],
-  "max_domains_per_run": 30,
-  "max_pages_per_domain": 20,
-  "tech_retention_days": 30
+  "rss_urls": [
+    "https://openai.com/news/rss.xml",
+    "https://deepmind.google/blog/rss.xml",
+    "https://huggingface.co/blog/feed.xml"
+  ],
+  "github_releases": [
+    "langchain-ai/langchain",
+    "n8n-io/n8n",
+    "ollama/ollama",
+    "microsoft/autogen",
+    "vercel/ai",
+    "microsoft/semantic-kernel",
+    "medusajs/medusa",
+    "saleor/saleor",
+    "zulip/zulip",
+    "openai/openai-python"
+  ],
+  "max_domains_per_run": 10,
+  "max_pages_per_domain": 6,
+  "tech_retention_days": 30,
+  "search_wikis": {
+    "en": "https://en.wikipedia.org/w/api.php",
+    "ur": "https://ur.wikipedia.org/w/api.php"
+  },
+  "search_queries_per_run": 3,
+  "search_results_per_query": 10,
+  "search_interval_seconds": 2,
+  "search_cities": {
+    "en": [
+      "Karachi",
+      "Lahore",
+      "Islamabad",
+      "Rawalpindi",
+      "Faisalabad",
+      "Multan",
+      "Peshawar",
+      "Quetta"
+    ],
+    "ur": [
+      "کراچی",
+      "لاہور",
+      "اسلام آباد",
+      "راولپنڈی",
+      "فیصل آباد",
+      "ملتان",
+      "پشاور",
+      "کوئٹہ"
+    ]
+  },
+  "search_categories": {
+    "en": [
+      "Pakistan clothing brands",
+      "Pakistan fashion brands",
+      "Pakistan textile brands",
+      "Pakistan online clothing stores"
+    ],
+    "ur": [
+      "پاکستانی کپڑوں کے برانڈز",
+      "پاکستانی فیشن برانڈز",
+      "پاکستانی ٹیکسٹائل برانڈز",
+      "پاکستانی آن لائن کپڑوں کی دکانیں"
+    ],
+    "roman_ur": [
+      "Pakistan ke kapron ke brands",
+      "Pakistan ke fashion brands",
+      "Pakistan ke textile brands",
+      "Pakistan mein online kapron ki dukaanein"
+    ]
+  },
+  "search_fabrics": {
+    "en": [
+      "cotton",
+      "linen",
+      "khaddar",
+      "lawn",
+      "denim",
+      "embroidered fabric"
+    ],
+    "ur": [
+      "کاٹن",
+      "لینن",
+      "کھدر",
+      "لان",
+      "ڈینم",
+      "کڑھائی والا کپڑا"
+    ],
+    "roman_ur": [
+      "cotton",
+      "linen",
+      "khaddar",
+      "lawn",
+      "denim",
+      "embroidered kapra"
+    ]
+  },
+  "request_timeout_seconds": 5,
+  "run_budget_seconds": 420
 }
