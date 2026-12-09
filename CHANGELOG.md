@@ -1,3 +1,4 @@
+- 2026-12-09: Published PWA refresh fix in commit 4b6e974; Pages run 48308351602 succeeded. Tracker now records 29 done / 3 pending after acceptance; pending work is Chrome file-dashboard owner check and candidate-dependent manual-review/duplicate-skip smoke test.
 - 2026-12-09: Refreshed deployment/config docs with live workflow evidence; audited 35 tracked files (zero secret-pattern findings) and removed generated Pages/test/runtime caches from the Git index.
 - 2026-12-09: Live mobile navigation and feed screens verified at published Pages URL. Discovery Actions run 48300974949 and follow-up Pages deployment 48301067683 passed; 11 source results yielded no verified brand leads, so live manual-review acceptance remains pending. Tracker updated with 22 done, 7 implementation, 3 pending.
 # Changelog
