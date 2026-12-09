@@ -1,1 +1,9 @@
-{"started_at":null,"finished_at":null,"candidates":0,"crawled":0,"skipped":0,"failed":0,"reports_added":0}
+{
+  "started_at": "2026-12-09T10:12:43.014882+00:00",
+  "candidates": 0,
+  "crawled": 0,
+  "skipped": 0,
+  "failed": 0,
+  "reports_added": 0,
+  "finished_at": "2026-12-09T10:12:43.015573+00:00"
+}
