@@ -1,9 +1,31 @@
 {
-  "started_at": "2026-12-09T10:12:43.014882+00:00",
+  "started_at": "2026-12-09T12:23:08.768775+00:00",
   "candidates": 0,
   "crawled": 0,
   "skipped": 0,
   "failed": 0,
   "reports_added": 0,
-  "finished_at": "2026-12-09T10:12:43.015573+00:00"
+  "search_queries": 3,
+  "query_results": 11,
+  "candidate_links": 0,
+  "budget_exhausted": false,
+  "source_errors": 0,
+  "search_log": [
+    {
+      "language": "en",
+      "query": "Pakistan clothing brands Karachi",
+      "results": 10
+    },
+    {
+      "language": "ur",
+      "query": "پاکستانی کپڑوں کے برانڈز کراچی",
+      "results": 1
+    },
+    {
+      "language": "roman_ur",
+      "query": "Pakistan ke kapron ke brands Karachi",
+      "results": 0
+    }
+  ],
+  "finished_at": "2026-12-09T12:23:13.794842+00:00"
 }
